@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Graph Theory | The Mind Behind Mathematics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00002b, #080829, #101044);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid rgba(218,165,32,.2);
+        }
+
+        nav h2 {
+            color: goldenrod;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: goldenrod;
+        }
+
+        .login-btn {
+            background: goldenrod;
+            color: #00002b;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            color: goldenrod;
+            font-size: clamp(35px, 6vw, 65px);
+            font-style: oblique;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            color: #d0d0e0;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            background: goldenrod;
+            color: #00002b;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            color: goldenrod;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            max-width: 850px;
+            margin: auto;
+            color: #ccccdd;
+            font-size: 17px;
+        }
+
+        .euler {
+            background: rgba(255,255,255,.04);
+            border-top: 1px solid rgba(218,165,32,.2);
+            border-bottom: 1px solid rgba(218,165,32,.2);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(218,165,32,.3);
+            border-radius: 15px;
+            padding: 30px 20px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(218,165,32,.1);
+        }
+
+        .card h3 {
+            color: goldenrod;
+            margin-bottom: 12px;
+        }
+
+        .quote {
+            color: goldenrod;
+            font-style: italic;
+            font-size: 21px;
+        }
+
+        footer {
+            background: white;
+            color: #00002b;
+            text-align: center;
+            padding: 25px;
+            border-top: 4px solid goldenrod;
+        }
+
+        /* LOGIN MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0,0,0,.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg,#080829,#00002b);
+            border: 1px solid goldenrod;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            position: relative;
+            box-shadow: 0 0 35px rgba(218,165,32,.2);
+            animation: appear .3s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            color: goldenrod;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            color: goldenrod;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid goldenrod;
+            background: #101044;
+            color: white;
+            outline: none;
+        }
+
+        .modal-content input:focus {
+            box-shadow: 0 0 10px goldenrod;
+        }
+
+        .password-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .options a, .switch a {
+            color: goldenrod;
+            text-decoration: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 25px;
+            background: goldenrod;
+            color: #00002b;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: white;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            color: goldenrod;
+        }
+
+        @media(max-width:600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>GRAPH THEORY</h2>
+
+        <div>
+            <a href="#about">About</a>
+            <a href="#euler">Euler</a>
+            <a href="#applications">Applications</a>
+
+            <button class="login-btn" id="accountButton"
+                onclick="openModal('login')">LOGIN</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>THE MIND BEHIND GRAPH THEORY</h1>
+
+        <p>
+            Exploring the mathematical connections that explain
+            our world, one vertex and one edge at a time.
+        </p>
+
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Explore Mathematics
+        </button>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">What Is Graph Theory?</h2>
+
+        <p class="description">
+            Graph theory is a fascinating branch of mathematics
+            that studies relationships and connections between
+            different objects. It uses vertices (nodes) and edges
+            (connections) to represent complex problems.
+        </p>
+    </section>
+
+    <section class="euler" id="euler">
+        <h2 class="section-title">The Father of Graph Theory</h2>
+
+        <h3>Leonhard Euler (1707 – 1783)</h3>
+
+        <p class="description">
+            The foundations of graph theory are credited to
+            Swiss mathematician Leonhard Euler. In 1736, he
+            investigated the famous Seven Bridges of Königsberg
+            problem, laying the foundations for modern graph theory.
+        </p>
+    </section>
+
+    <section id="applications">
+        <h2 class="section-title">Applications of Graph Theory</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Computer Science</h3>
+                <p>Computer networks, algorithms and artificial intelligence.</p>
+            </div>
+
+            <div class="card">
+                <h3>Social Networks</h3>
+                <p>Relationships and connections between people.</p>
+            </div>
+
+            <div class="card">
+                <h3>Transportation</h3>
+                <p>Finding efficient routes between destinations.</p>
+            </div>
+
+            <div class="card">
+                <h3>Biology</h3>
+                <p>Studying ecosystems and biological networks.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <p class="quote">
+            "Mathematics is the language in which God
+            has written the universe."
+        </p>
+        <p>— Galileo Galilei</p>
+    </section>
+
+    <footer>
+        <strong>MATHEMATICS IS BEYOND THE LIMITS OF OUR IMAGINATION.</strong>
+        <p>© 2026 | GRAPH THEORY</p>
+    </footer>
+
+
+    <!-- LOGIN / SIGNUP MODAL -->
+
+    <div class="modal" id="authModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2 id="formTitle">Welcome Back</h2>
+
+            <form id="authForm">
+
+                <div id="nameField" style="display:none">
+                    <input type="text" id="fullName"
+                        placeholder="Full Name" autocomplete="name">
+                </div>
+
+                <input type="email" id="email"
+                    placeholder="Email Address"
+                    autocomplete="email" required>
+
+                <input type="password" id="password"
+                    placeholder="Password"
+                    autocomplete="current-password" required>
+
+                <div class="password-row">
+                    <input type="checkbox" id="showPassword"
+                        onchange="togglePassword()">
+                    <label for="showPassword">Show password</label>
+                </div>
+
+                <div class="options" id="loginOptions">
+                    <label>
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="forgotPassword(event)">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="submit-btn"
+                    id="submitButton">LOGIN</button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="switch">
+                <span id="switchText">Don't have an account?</span>
+                <a href="#" id="switchLink"
+                    onclick="switchMode(event)">Sign Up</a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+
+        let currentMode = "login";
+
+        function openModal(mode) {
+            document.getElementById("authModal").style.display = "flex";
+            setMode(mode);
+        }
+
+        function closeModal() {
+            document.getElementById("authModal").style.display = "none";
+            document.getElementById("authForm").reset();
+            document.getElementById("message").textContent = "";
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+
+            const signup = mode === "signup";
+
+            document.getElementById("formTitle").textContent =
+                signup ? "Create Account" : "Welcome Back";
+
+            document.getElementById("submitButton").textContent =
+                signup ? "SIGN UP" : "LOGIN";
+
+            document.getElementById("nameField").style.display =
+                signup ? "block" : "none";
+
+            document.getElementById("fullName").required = signup;
+
+            document.getElementById("loginOptions").style.display =
+                signup ? "none" : "flex";
+
+            document.getElementById("switchText").textContent =
+                signup ? "Already have an account?" : "Don't have an account?";
+
+            document.getElementById("switchLink").textContent =
+                signup ? "Login" : "Sign Up";
+
+            document.getElementById("password").autocomplete =
+                signup ? "new-password" : "current-password";
+
+            document.getElementById("message").textContent = "";
+        }
+
+        function switchMode(event) {
+            event.preventDefault();
+            setMode(currentMode === "login" ? "signup" : "login");
+        }
+
+        function togglePassword() {
+            const password = document.getElementById("password");
+
+            password.type =
+                document.getElementById("showPassword").checked
+                ? "text" : "password";
+        }
+
+        function forgotPassword(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+
+            if (!email) {
+                document.getElementById("message").textContent =
+                    "Please enter your email address first.";
+                return;
+            }
+
+            document.getElementById("message").textContent =
+                "Password recovery requires a connected authentication service.";
+        }
+
+        document.getElementById("authForm").addEventListener("submit",
+            function(event) {
+
+                event.preventDefault();
+
+                document.getElementById("message").textContent =
+                    "Interface demonstration only. Connect a secure backend to authenticate users.";
+
+            }
+        );
+
+        document.getElementById("authModal").addEventListener("click",
+            function(event) {
+                if (event.target === this) {
+                    closeModal();
+                }
+            }
+        );
+
+        function logout() {
+            document.getElementById("accountButton").textContent = "LOGIN";
+            document.getElementById("accountButton").onclick =
+                () => openModal("login");
+        }
+
+    </script>
+
+</body>
+</html>
